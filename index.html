@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-3h9c+2mR3m8Q9w2gq2Wq1b3bU6V2w0N3E2b2D1m1KZ8x2y6d3rWfZ" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <style>
     :root {
       --color-bg: #ffffff;
@@ -198,12 +198,21 @@
     .cert-grid { display: grid; gap: 16px; }
     @media (min-width: 600px) { .cert-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1000px) { .cert-grid { grid-template-columns: repeat(3, 1fr); } }
-    .cert-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 20px; transition: all var(--transition); }
+    .cert-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 20px; transition: all var(--transition); display: flex; flex-direction: column; }
     .cert-card:hover { border-color: var(--color-primary); box-shadow: var(--shadow-md); }
     .cert-icon { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; background: var(--color-success-bg); color: var(--color-success); border-radius: var(--radius); font-size: 1rem; margin-bottom: 12px; }
     .cert-title { font-size: 0.9375rem; font-weight: 600; color: var(--color-text); margin-bottom: 4px; line-height: 1.4; }
     .cert-provider { font-size: 0.8125rem; color: var(--color-text-secondary); margin-bottom: 12px; }
     .cert-link { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8125rem; font-weight: 600; color: var(--color-primary); }
+    .cert-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .cert-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-sm); font-size: 0.8125rem; font-weight: 600; line-height: 1.2; text-decoration: none; border: 1px solid transparent; transition: all var(--transition); white-space: nowrap; }
+    .cert-btn i { font-size: 0.75rem; }
+    .cert-btn-primary { background: #1e40af; color: #ffffff; }
+    .cert-btn-primary:hover { background: #1d4ed8; color: #ffffff; }
+    .cert-btn-secondary { background: var(--color-bg-alt); color: var(--color-text); border-color: var(--color-border-strong); }
+    .cert-btn-secondary:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    .cert-link { margin-top: auto; align-self: flex-start; }
+    .cert-link:hover { text-decoration: underline; }
 
     /* Projects */
     .project-card { position: relative; }
@@ -444,89 +453,246 @@
       <div class="container">
         <header class="section-header">
           <span class="section-label">Certificates</span>
-          <h2 id="certs-title" class="section-title">Certifications & Training</h2>
-          <p class="section-desc">Industry-recognized certifications and specialized training programs completed.</p>
+          <h2 id="certs-title" class="section-title">Certifications &amp; Training</h2>
+          <p class="section-desc">Every certificate file below can be opened or saved directly. Use View to open the original PDF or image in a new tab, or Download to save a copy.</p>
         </header>
         <div class="cert-grid">
           <article class="cert-card">
-            <div class="cert-icon"><i class="fa-solid fa-certificate"></i></div>
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">Junior Cybersecurity Analyst Career Path</h3>
             <p class="cert-provider">Cisco Networking Academy</p>
-            <a href="https://www.credly.com/badges/c4f1f687-1a79-48f1-8fa4-710c458dfa10/public_url" target="_blank" rel="noopener" class="cert-link">View on Credly <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Junior_Cybersecurity_Analyst_Career_Path_certificate_22ma7m0ud10-gmail-com_6cedc383-a0a5-421d-a685-04e6ee864806.pdf" target="_blank" rel="noopener" aria-label="View Junior Cybersecurity Analyst Career Path certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Junior_Cybersecurity_Analyst_Career_Path_certificate_22ma7m0ud10-gmail-com_6cedc383-a0a5-421d-a685-04e6ee864806.pdf" download="Junior_Cybersecurity_Analyst_Career_Path_certificate_22ma7m0ud10-gmail-com_6cedc383-a0a5-421d-a685-04e6ee864806.pdf" aria-label="Download Junior Cybersecurity Analyst Career Path certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
           </article>
           <article class="cert-card">
-            <div class="cert-icon"><i class="fa-solid fa-shield"></i></div>
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Networking Basics</h3>
+            <p class="cert-provider">Cisco Networking Academy</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Networking_Basics_certificate_22ma7m0ud10-gmail-com_2690fc51-6b05-4bdd-8a71-8e5201006645.pdf" target="_blank" rel="noopener" aria-label="View Networking Basics certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Networking_Basics_certificate_22ma7m0ud10-gmail-com_2690fc51-6b05-4bdd-8a71-8e5201006645.pdf" download="Networking_Basics_certificate_22ma7m0ud10-gmail-com_2690fc51-6b05-4bdd-8a71-8e5201006645.pdf" aria-label="Download Networking Basics certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Networking Devices and Initial Configuration</h3>
+            <p class="cert-provider">Cisco Networking Academy</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Networking_Devices_and_Initial_Configuration_certificate_22ma7m0ud10-gmail-com_8756c39b-8586-49b5-8d43-5f3362f7d982.pdf" target="_blank" rel="noopener" aria-label="View Networking Devices and Initial Configuration certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Networking_Devices_and_Initial_Configuration_certificate_22ma7m0ud10-gmail-com_8756c39b-8586-49b5-8d43-5f3362f7d982.pdf" download="Networking_Devices_and_Initial_Configuration_certificate_22ma7m0ud10-gmail-com_8756c39b-8586-49b5-8d43-5f3362f7d982.pdf" aria-label="Download Networking Devices and Initial Configuration certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Introduction to Cybersecurity</h3>
+            <p class="cert-provider">Cisco Networking Academy</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Introduction_to_Cybersecurity_certificate_22ma7m0ud10-gmail-com_2ad98d01-db17-4f52-ba01-6e847d4234e3.pdf" target="_blank" rel="noopener" aria-label="View Introduction to Cybersecurity certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Introduction_to_Cybersecurity_certificate_22ma7m0ud10-gmail-com_2ad98d01-db17-4f52-ba01-6e847d4234e3.pdf" download="Introduction_to_Cybersecurity_certificate_22ma7m0ud10-gmail-com_2ad98d01-db17-4f52-ba01-6e847d4234e3.pdf" aria-label="Download Introduction to Cybersecurity certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Endpoint Security</h3>
+            <p class="cert-provider">Cisco Networking Academy</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Endpoint_Security_certificate_22ma7m0ud10-gmail-com_b6818a32-cb13-4b44-ac2f-5dda6c493988.pdf" target="_blank" rel="noopener" aria-label="View Endpoint Security certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Endpoint_Security_certificate_22ma7m0ud10-gmail-com_b6818a32-cb13-4b44-ac2f-5dda6c493988.pdf" download="Endpoint_Security_certificate_22ma7m0ud10-gmail-com_b6818a32-cb13-4b44-ac2f-5dda6c493988.pdf" aria-label="Download Endpoint Security certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Cybersecurity Essentials</h3>
+            <p class="cert-provider">Cisco Networking Academy</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Cybersecurity_Essentials_certificate_22ma7m0ud10-gmail-com_452fd43c-c6e5-44f9-9e6d-551e4de53434.pdf" target="_blank" rel="noopener" aria-label="View Cybersecurity Essentials certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Cybersecurity_Essentials_certificate_22ma7m0ud10-gmail-com_452fd43c-c6e5-44f9-9e6d-551e4de53434.pdf" download="Cybersecurity_Essentials_certificate_22ma7m0ud10-gmail-com_452fd43c-c6e5-44f9-9e6d-551e4de53434.pdf" aria-label="Download Cybersecurity Essentials certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Cyber Threat Management</h3>
+            <p class="cert-provider">Cisco Networking Academy</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Cyber_Threat_Management_certificate_22ma7m0ud10-gmail-com_c1597dcb-2b53-489e-99ce-a7d2895d6f04.pdf" target="_blank" rel="noopener" aria-label="View Cyber Threat Management certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Cyber_Threat_Management_certificate_22ma7m0ud10-gmail-com_c1597dcb-2b53-489e-99ce-a7d2895d6f04.pdf" download="Cyber_Threat_Management_certificate_22ma7m0ud10-gmail-com_c1597dcb-2b53-489e-99ce-a7d2895d6f04.pdf" aria-label="Download Cyber Threat Management certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Ethical Hacker</h3>
+            <p class="cert-provider">ND Universities Online &middot; Cisco Networking Academy &middot; 27 Feb 2025</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/_certificate_22ma7m0ud10-gmail-com_2b6864b6-50c2-41e8-a0ee-fce60a5f844d.pdf" target="_blank" rel="noopener" aria-label="View Ethical Hacker certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/_certificate_22ma7m0ud10-gmail-com_2b6864b6-50c2-41e8-a0ee-fce60a5f844d.pdf" download="_certificate_22ma7m0ud10-gmail-com_2b6864b6-50c2-41e8-a0ee-fce60a5f844d.pdf" aria-label="Download Ethical Hacker certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">CyberOps Associate</h3>
-            <p class="cert-provider">Cisco / NTI</p>
+            <p class="cert-provider">Cisco Networking Academy</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/--77---97---104---109---111---117---100---32---72---97---109---101---100-22ma7m0ud10-gmail-com-473264db-f78f-4d74-84a8-cb7fc87c6252.pdf" target="_blank" rel="noopener" aria-label="View CyberOps Associate certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/--77---97---104---109---111---117---100---32---72---97---109---101---100-22ma7m0ud10-gmail-com-473264db-f78f-4d74-84a8-cb7fc87c6252.pdf" download="--77---97---104---109---111---117---100---32---72---97---109---101---100-22ma7m0ud10-gmail-com-473264db-f78f-4d74-84a8-cb7fc87c6252.pdf" aria-label="Download CyberOps Associate certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
           </article>
           <article class="cert-card">
-            <div class="cert-icon"><i class="fa-brands fa-linux"></i></div>
-            <h3 class="cert-title">Linux 101</h3>
-            <p class="cert-provider">TCM Security</p>
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Cyber Ops Associate Training</h3>
+            <p class="cert-provider">NTI &mdash; National Telecommunication Institute &middot; 120 hrs &middot; 2024</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed%20El-Sayed%20El-Gharably.pdf" target="_blank" rel="noopener" aria-label="View Cyber Ops Associate Training certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed%20El-Sayed%20El-Gharably.pdf" download="Mahmoud Hamed El-Sayed El-Gharably.pdf" aria-label="Download Cyber Ops Associate Training certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
           </article>
           <article class="cert-card">
-            <div class="cert-icon"><i class="fa-solid fa-flag"></i></div>
-            <h3 class="cert-title">TryHackMe — Pre-Security & Intro Paths</h3>
-            <p class="cert-provider">TryHackMe (Top 8% Global)</p>
-            <a href="https://tryhackme.com/p/Mahmoudx22" target="_blank" rel="noopener" class="cert-link">View Profile <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Fortinet Cybersecurity Training</h3>
+            <p class="cert-provider">Fortinet &middot; Technical Soft Skills &middot; 90 hrs</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed%20Elsayed%20Elgharably.pdf" target="_blank" rel="noopener" aria-label="View Fortinet Cybersecurity Training certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed%20Elsayed%20Elgharably.pdf" download="Mahmoud Hamed Elsayed Elgharably.pdf" aria-label="Download Fortinet Cybersecurity Training certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
           </article>
           <article class="cert-card">
-            <div class="cert-icon"><i class="fa-solid fa-user-shield"></i></div>
-            <h3 class="cert-title">SOC Fundamentals (SEC450)</h3>
-            <p class="cert-provider">Netriders Academy</p>
-            <a href="https://www.linkedin.com/posts/mahmoud-hamed22_cybersecurity-soc-blueteam-activity-7433033352024125441-Z4ln" target="_blank" rel="noopener" class="cert-link">LinkedIn Post <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Cyber Security Course</h3>
+            <p class="cert-provider">Orange Digital Center &middot; 120H &middot; Grade 100%</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed_ODC.pdf" target="_blank" rel="noopener" aria-label="View Cyber Security Course certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed_ODC.pdf" download="Mahmoud Hamed_ODC.pdf" aria-label="Download Cyber Security Course certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
           </article>
           <article class="cert-card">
-            <div class="cert-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
-            <h3 class="cert-title">Digital Forensics Fundamentals</h3>
-            <p class="cert-provider">Netriders Academy</p>
-            <a href="https://www.linkedin.com/posts/mahmoud-hamed22_%D8%A7%D9%84%D8%AD%D9%85%D8%AF-%D9%84%D9%84%D9%87-%D8%B3%D8%B9%D9%8A%D8%AF-%D8%AC%D8%AF%D8%A7-%D8%A5%D9%86%D9%8A-%D8%A3%D8%B4%D8%A7%D8%B1%D9%83-%D9%85%D8%B9%D8%A7%D9%83%D9%85-%D8%A5%D9%86%D9%8A-activity-7453862964530696193-FBT3" target="_blank" rel="noopener" class="cert-link">LinkedIn Post <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <h3 class="cert-title">EFE Certificate</h3>
+            <p class="cert-provider">EFE</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed_efe.pdf" target="_blank" rel="noopener" aria-label="View EFE Certificate certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed_efe.pdf" download="Mahmoud Hamed_efe.pdf" aria-label="Download EFE Certificate certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
           </article>
           <article class="cert-card">
-            <div class="cert-icon"><i class="fa-solid fa-network-wired"></i></div>
-            <h3 class="cert-title">Fortinet NSE 4 Certified in FortiOS 7.6</h3>
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Certificate &mdash; Mahmoud Hamed Elsayed</h3>
+            <p class="cert-provider">General</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed%20Elsayed.pdf" target="_blank" rel="noopener" aria-label="View Certificate &mdash; Mahmoud Hamed Elsayed certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed%20Elsayed.pdf" download="Mahmoud Hamed Elsayed.pdf" aria-label="Download Certificate &mdash; Mahmoud Hamed Elsayed certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Certificate &mdash; Mahmoud Hamed Elsayed (1)</h3>
+            <p class="cert-provider">General</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed%20Elsayed(1).pdf" target="_blank" rel="noopener" aria-label="View Certificate &mdash; Mahmoud Hamed Elsayed (1) certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed%20Elsayed(1).pdf" download="Mahmoud Hamed Elsayed(1).pdf" aria-label="Download Certificate &mdash; Mahmoud Hamed Elsayed (1) certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <h3 class="cert-title">DEPI Leadership Certificate</h3>
+            <p class="cert-provider">Digital Egypt Pioneers Initiative</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed%20Elsayed_DEPI_Leadership.pdf" target="_blank" rel="noopener" aria-label="View DEPI Leadership Certificate certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed%20Elsayed_DEPI_Leadership.pdf" download="Mahmoud Hamed Elsayed_DEPI_Leadership.pdf" aria-label="Download DEPI Leadership Certificate certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Business English &mdash; DEPI R3</h3>
+            <p class="cert-provider">Digital Egypt Pioneers Initiative</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Certificate%20Business%20English%20DEPI%20R3%20MAHMOUD%20HAMED%20ELSAYED%20-%202026-04-06T00_56_29.5818592Z.pdf" target="_blank" rel="noopener" aria-label="View Business English &mdash; DEPI R3 certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Certificate%20Business%20English%20DEPI%20R3%20MAHMOUD%20HAMED%20ELSAYED%20-%202026-04-06T00_56_29.5818592Z.pdf" download="Certificate Business English DEPI R3 MAHMOUD HAMED ELSAYED - 2026-04-06T00_56_29.5818592Z.pdf" aria-label="Download Business English &mdash; DEPI R3 certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Incident Response &amp; DFIR</h3>
+            <p class="cert-provider">Coursera</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Coursera%20incident%20response%20%26Dfir.pdf" target="_blank" rel="noopener" aria-label="View Incident Response &amp; DFIR certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Coursera%20incident%20response%20%26Dfir.pdf" download="Coursera incident response &amp;Dfir.pdf" aria-label="Download Incident Response &amp; DFIR certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-image" aria-hidden="true"></i></div>
+            <h3 class="cert-title">IEEE Certificate 50</h3>
+            <p class="cert-provider">IEEE Menoufia Student Branch</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/IEEE%20CERTIFICATE%2050.png" target="_blank" rel="noopener" aria-label="View IEEE Certificate 50 certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/IEEE%20CERTIFICATE%2050.png" download="IEEE CERTIFICATE 50.png" aria-label="Download IEEE Certificate 50 certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-image" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Fortinet NSE 4 Certified in FortiOS</h3>
             <p class="cert-provider">Fortinet</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/fortinet-nse-4-certified-in-fortios.png" target="_blank" rel="noopener" aria-label="View Fortinet NSE 4 Certified in FortiOS certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/fortinet-nse-4-certified-in-fortios.png" download="fortinet-nse-4-certified-in-fortios.png" aria-label="Download Fortinet NSE 4 Certified in FortiOS certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
           </article>
           <article class="cert-card">
-            <div class="cert-icon"><i class="fa-solid fa-network-wired"></i></div>
+            <div class="cert-icon"><i class="fa-solid fa-image" aria-hidden="true"></i></div>
             <h3 class="cert-title">FortiOS 7.6 Administrator</h3>
             <p class="cert-provider">Fortinet</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/fortinet-fortios-7-6-administrator.png" target="_blank" rel="noopener" aria-label="View FortiOS 7.6 Administrator certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/fortinet-fortios-7-6-administrator.png" download="fortinet-fortios-7-6-administrator.png" aria-label="Download FortiOS 7.6 Administrator certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
           </article>
           <article class="cert-card">
-            <div class="cert-icon"><i class="fa-solid fa-book"></i></div>
-            <h3 class="cert-title">CompTIA Security+ / Network+ / Linux+</h3>
-            <p class="cert-provider">Training in Progress</p>
+            <div class="cert-icon"><i class="fa-solid fa-image" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Fortinet NSE 4 Certified in FortiOS &mdash; Certificate</h3>
+            <p class="cert-provider">Fortinet</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/photo_2026-12-08_17-39-11.jpg" target="_blank" rel="noopener" aria-label="View Fortinet NSE 4 Certified in FortiOS &mdash; Certificate certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/photo_2026-12-08_17-39-11.jpg" download="photo_2026-12-08_17-39-11.jpg" aria-label="Download Fortinet NSE 4 Certified in FortiOS &mdash; Certificate certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
           </article>
           <article class="cert-card">
-            <div class="cert-icon"><i class="fa-solid fa-building-columns"></i></div>
-            <h3 class="cert-title">DEPI — Business English R3 & Leadership</h3>
-            <p class="cert-provider">Digital Egypt Pioneers Initiative</p>
+            <div class="cert-icon"><i class="fa-solid fa-image" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Cyber Talents Certificate</h3>
+            <p class="cert-provider">Cyber Talents</p>
+            <div class="cert-actions">
+              <a class="cert-btn cert-btn-primary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/certificate.jpg" target="_blank" rel="noopener" aria-label="View Cyber Talents Certificate certificate in a new tab"><i class="fa-solid fa-eye" aria-hidden="true"></i> View</a>
+              <a class="cert-btn cert-btn-secondary" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/certificate.jpg" download="certificate.jpg" aria-label="Download Cyber Talents Certificate certificate"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+            </div>
           </article>
           <article class="cert-card">
-            <div class="cert-icon"><i class="fa-solid fa-building"></i></div>
-            <h3 class="cert-title">Orange Digital Center — SOC Analyst Trainee</h3>
-            <p class="cert-provider">ODC / AMIT Learning</p>
+            <div class="cert-icon"><i class="fa-solid fa-certificate" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Junior Cybersecurity Analyst Career Path &mdash; Credly Badge</h3>
+            <p class="cert-provider">Cisco Networking Academy</p>
+            <a href="https://www.credly.com/badges/c4f1f687-1a79-48f1-8fa4-710c458dfa10/public_url" target="_blank" rel="noopener" class="cert-link">View on Credly <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </article>
           <article class="cert-card">
-            <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
-            <h3 class="cert-title">IEEE Certificate 50</h3>
-            <p class="cert-provider">IEEE Menoufia SB</p>
+            <div class="cert-icon"><i class="fa-solid fa-flag" aria-hidden="true"></i></div>
+            <h3 class="cert-title">TryHackMe &mdash; Pre-Security &amp; Intro Paths</h3>
+            <p class="cert-provider">TryHackMe (Top 8% Global)</p>
+            <a href="https://tryhackme.com/p/Mahmoudx22" target="_blank" rel="noopener" class="cert-link">View Profile <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </article>
           <article class="cert-card">
-            <div class="cert-icon"><i class="fa-solid fa-trophy"></i></div>
-            <h3 class="cert-title">Cyber Talants / Cyber Ops Certificates</h3>
-            <p class="cert-provider">Specialized Training</p>
+            <div class="cert-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></div>
+            <h3 class="cert-title">SOC Fundamentals (SEC450)</h3>
+            <p class="cert-provider">Netriders Academy</p>
+            <a href="https://www.linkedin.com/posts/mahmoud-hamed22_cybersecurity-soc-blueteam-activity-7433033352024125441-Z4ln" target="_blank" rel="noopener" class="cert-link">LinkedIn Post <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </article>
           <article class="cert-card">
-            <div class="cert-icon"><i class="fa-solid fa-server"></i></div>
-            <h3 class="cert-title">Windows Server Administration</h3>
-            <p class="cert-provider">NTI — AD, DNS, DHCP, GPO, IIS, NLB, Failover Clustering</p>
+            <div class="cert-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
+            <h3 class="cert-title">Digital Forensics Fundamentals</h3>
+            <p class="cert-provider">Netriders Academy</p>
+            <a href="https://www.linkedin.com/posts/mahmoud-hamed22_%D8%A7%D9%84%D8%AD%D9%85%D8%AF-%D9%84%D9%84%D9%87-%D8%B3%D8%B9%D9%8A%D8%AF-%D8%AC%D8%AF%D8%A7-%D8%A5%D9%86%D9%8A-%D8%A3%D8%B4%D8%A7%D8%B1%D9%83-%D9%85%D8%B9%D8%A7%D9%83%D9%85-%D8%A5%D9%86%D9%8A-activity-7453862964530696193-FBT3" target="_blank" rel="noopener" class="cert-link">LinkedIn Post <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </article>
           <article class="cert-card">
-            <div class="cert-icon"><i class="fa-solid fa-link"></i></div>
+            <div class="cert-icon"><i class="fa-solid fa-link" aria-hidden="true"></i></div>
             <h3 class="cert-title">All Credly Badges</h3>
             <p class="cert-provider">mahmoud-hamed22</p>
-            <a href="https://www.credly.com/users/mahmoud-hamed22" target="_blank" rel="noopener" class="cert-link">View All <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a href="https://www.credly.com/users/mahmoud-hamed22" target="_blank" rel="noopener" class="cert-link">View All <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </article>
         </div>
       </div>
