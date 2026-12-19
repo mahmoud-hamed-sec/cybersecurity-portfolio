@@ -1,0 +1,7 @@
+title: Mahmoud Hamed - Cybersecurity Portfolio
+description: SOC Analyst & Incident Response Portfolio
+baseurl: ""
+url: "https://mahmoud-hamed-sec.github.io"
+theme: jekyll-theme-minimal
+exclude:
+  - README.md
