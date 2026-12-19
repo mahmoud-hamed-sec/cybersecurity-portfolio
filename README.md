@@ -21,4 +21,4 @@ Professional Cybersecurity Portfolio — SOC Analyst & Incident Response
 - GitHub repository links
 - Contact form
 
-<!-- Trigger rebuild: 2026-12-19T15:23:41.402Z -->
+<!-- Force rebuild: 2026-12-19T15:29:33.547Z -->
