@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mahmoud Hamed — SOC Analyst & Cybersecurity Engineer</title>
+  <meta name="description" content="SOC Tier 1 Analyst & Cybersecurity Engineer — Blue Team, Incident Response, Digital Forensics, SIEM (QRadar, Splunk, Wazuh). Based in Cairo, Egypt." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-3h9c+2mR3m8Q9w2gq2Wq1b3bU6V2w0N3E2b2D1m1KZ8x2y6d3rWfZ" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --color-bg: #ffffff;
+      --color-bg-alt: #f8fafc;
+      --color-surface: #ffffff;
+      --color-border: #e2e8f0;
+      --color-border-strong: #cbd5e1;
+      --color-text: #1e293b;
+      --color-text-secondary: #475569;
+      --color-text-muted: #94a3b8;
+      --color-primary: #1e40af;
+      --color-primary-light: #3b82f6;
+      --color-primary-bg: #eff6ff;
+      --color-success: #059669;
+      --color-success-bg: #ecfdf5;
+      --color-warning: #d97706;
+      --color-warning-bg: #fffbeb;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius-sm: 6px;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --transition: 150ms ease;
+      --container: 1100px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-bg: #0f172a;
+        --color-bg-alt: #111827;
+        --color-surface: #1e293b;
+        --color-border: #334155;
+        --color-border-strong: #475569;
+        --color-text: #f1f5f9;
+        --color-text-secondary: #cbd5e1;
+        --color-text-muted: #64748b;
+        --color-primary: #60a5fa;
+        --color-primary-light: #93c5fd;
+        --color-primary-bg: #1e3a5f;
+        --color-success: #34d399;
+        --color-success-bg: #064e3b;
+        --color-warning: #fbbf24;
+        --color-warning-bg: #78350f;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+        --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: var(--color-primary); text-decoration: none; transition: color var(--transition); }
+    a:hover { color: var(--color-primary-light); }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(var(--color-bg), 0.9);
+      backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 700; font-size: 1.125rem; color: var(--color-text); letter-spacing: -0.02em; }
+    .logo span { color: var(--color-primary); }
+    .nav { display: none; gap: 32px; }
+    .nav a { font-size: 0.875rem; font-weight: 500; color: var(--color-text-secondary); padding: 4px 0; position: relative; }
+    .nav a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--color-primary); transition: width var(--transition); }
+    .nav a:hover { color: var(--color-primary); }
+    .nav a:hover::after { width: 100%; }
+    .header-cta { display: none; }
+    .mobile-menu-btn { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--color-border); background: var(--color-surface); border-radius: var(--radius); color: var(--color-text); cursor: pointer; transition: all var(--transition); }
+    .mobile-menu-btn:hover { background: var(--color-bg-alt); border-color: var(--color-border-strong); }
+
+    @media (min-width: 768px) {
+      .nav { display: flex; }
+      .header-cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--color-primary); color: white; font-weight: 600; font-size: 0.875rem; border-radius: var(--radius); transition: all var(--transition); }
+      .header-cta:hover { background: #1d4ed8; color: white; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+      .mobile-menu-btn { display: none; }
+    }
+
+    /* Mobile menu */
+    .mobile-menu { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--color-surface); border-bottom: 1px solid var(--color-border); padding: 16px 24px; box-shadow: var(--shadow-lg); }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a { display: block; padding: 12px 0; font-weight: 500; color: var(--color-text); border-bottom: 1px solid var(--color-border); }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu .header-cta { display: inline-flex; margin-top: 12px; }
+
+    /* Hero */
+.hero { padding: 80px 0 60px; }
+.hero-grid { display: grid; gap: 48px; align-items: center; }
+@media (min-width: 900px) { .hero-grid { grid-template-columns: 1.2fr 0.8fr; } }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: var(--color-primary-bg); color: var(--color-primary); font-size: 0.75rem; font-weight: 600; border-radius: 999px; border: 1px solid var(--color-border); margin-bottom: 20px; }
+.hero h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 16px; color: var(--color-text); }
+.hero h1 span { color: var(--color-primary); }
+.hero p { font-size: 1.125rem; color: var(--color-text-secondary); max-width: 60ch; margin-bottom: 28px; line-height: 1.7; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; font-size: 0.875rem; font-weight: 600; border-radius: var(--radius); border: 1px solid transparent; cursor: pointer; transition: all var(--transition); text-decoration: none; }
+.btn-primary { background: var(--color-primary); color: white; }
+.btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
+.btn-secondary:hover { background: var(--color-bg-alt); border-color: var(--color-border-strong); }
+.btn-outline { background: transparent; border-color: var(--color-primary); color: var(--color-primary); }
+.btn-outline:hover { background: var(--color-primary-bg); }
+.hero-social { display: flex; flex-wrap: wrap; gap: 16px; }
+.hero-social a { display: inline-flex; align-items: center; gap: 6px; font-size: 0.875rem; color: var(--color-text-secondary); font-weight: 500; padding: 8px 12px; border: 1px solid var(--color-border); border-radius: var(--radius); transition: all var(--transition); }
+.hero-social a:hover { color: var(--color-primary); border-color: var(--color-primary); background: var(--color-primary-bg); }
+.hero-social i { font-size: 1rem; }
+.hero-image { position: relative; }
+.hero-image img { width: 100%; max-width: 380px; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--color-border); }
+.hero-image::before { content: ''; position: absolute; inset: -12px; border-radius: calc(var(--radius-lg) + 12px); background: linear-gradient(135deg, var(--color-primary-bg), var(--color-success-bg)); opacity: 0.5; z-index: -1; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    section:nth-child(even) { background: var(--color-bg-alt); }
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-label { display: inline-block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-primary); background: var(--color-primary-bg); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+    .section-title { font-size: clamp(1.75rem, 3.5vw, 2.25rem); font-weight: 700; color: var(--color-text); letter-spacing: -0.02em; margin-bottom: 8px; }
+    .section-desc { font-size: 1rem; color: var(--color-text-secondary); max-width: 50ch; margin: 0 auto; }
+
+    /* Cards */
+    .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 28px; transition: all var(--transition); }
+    .card:hover { border-color: var(--color-border-strong); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .card-link { display: block; text-decoration: none; color: inherit; }
+    .card-icon { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: var(--color-primary-bg); color: var(--color-primary); border-radius: var(--radius); font-size: 1.125rem; margin-bottom: 16px; }
+    .card-title { font-size: 1.125rem; font-weight: 600; color: var(--color-text); margin-bottom: 8px; }
+    .card-text { font-size: 0.9375rem; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 16px; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .tag { font-size: 0.7rem; font-weight: 500; padding: 4px 10px; background: var(--color-bg-alt); color: var(--color-text-secondary); border: 1px solid var(--color-border); border-radius: 999px; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--color-border); font-size: 0.8125rem; color: var(--color-text-muted); }
+    .card-link-arrow { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--color-primary); transition: gap var(--transition); }
+    .card:hover .card-link-arrow { gap: 8px; }
+
+    /* Grid layouts */
+    .grid-3 { display: grid; gap: 24px; }
+    .grid-2 { display: grid; gap: 24px; }
+    @media (min-width: 700px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    /* About */
+    .about-grid { display: grid; gap: 32px; }
+    @media (min-width: 900px) { .about-grid { grid-template-columns: 1.5fr 1fr; } }
+    .about-text p { margin-bottom: 16px; color: var(--color-text-secondary); line-height: 1.7; }
+    .about-highlights { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px; }
+    .highlight { display: flex; align-items: flex-start; gap: 10px; padding: 14px; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--radius); }
+    .highlight i { color: var(--color-primary); font-size: 1.125rem; margin-top: 2px; flex-shrink: 0; }
+    .highlight-text { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.5; }
+
+    .about-sidebar { display: flex; flex-direction: column; gap: 20px; }
+    .sidebar-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 24px; }
+    .sidebar-title { font-size: 0.875rem; font-weight: 600; color: var(--color-text); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .sidebar-title i { color: var(--color-primary); }
+    .sidebar-links { display: flex; flex-direction: column; gap: 10px; }
+    .sidebar-links a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--radius); font-size: 0.875rem; color: var(--color-text-secondary); font-weight: 500; transition: all var(--transition); }
+    .sidebar-links a:hover { background: var(--color-primary-bg); border-color: var(--color-primary); color: var(--color-primary); }
+    .sidebar-links i { color: var(--color-text-muted); width: 18px; }
+
+    /* Experience timeline */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: var(--color-border); }
+    .timeline-item { position: relative; padding-bottom: 32px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-marker { position: absolute; left: -22px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--color-primary); border: 3px solid var(--color-surface); box-shadow: 0 0 0 2px var(--color-primary-bg); }
+    .timeline-date { font-size: 0.8125rem; font-weight: 600; color: var(--color-primary); background: var(--color-primary-bg); padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 8px; }
+    .timeline-role { font-size: 1.0625rem; font-weight: 600; color: var(--color-text); margin-bottom: 4px; }
+    .timeline-org { font-size: 0.9375rem; color: var(--color-text-secondary); margin-bottom: 12px; }
+    .timeline-bullets { list-style: none; padding-left: 0; }
+    .timeline-bullets li { position: relative; padding-left: 20px; margin-bottom: 8px; font-size: 0.9375rem; color: var(--color-text-secondary); line-height: 1.6; }
+    .timeline-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--color-primary); font-weight: bold; }
+
+    /* Certificates */
+    .cert-grid { display: grid; gap: 16px; }
+    @media (min-width: 600px) { .cert-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .cert-grid { grid-template-columns: repeat(3, 1fr); } }
+    .cert-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 20px; transition: all var(--transition); }
+    .cert-card:hover { border-color: var(--color-primary); box-shadow: var(--shadow-md); }
+    .cert-icon { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; background: var(--color-success-bg); color: var(--color-success); border-radius: var(--radius); font-size: 1rem; margin-bottom: 12px; }
+    .cert-title { font-size: 0.9375rem; font-weight: 600; color: var(--color-text); margin-bottom: 4px; line-height: 1.4; }
+    .cert-provider { font-size: 0.8125rem; color: var(--color-text-secondary); margin-bottom: 12px; }
+    .cert-link { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8125rem; font-weight: 600; color: var(--color-primary); }
+
+    /* Projects */
+    .project-card { position: relative; }
+    .project-image { width: 100%; height: 160px; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--radius); margin-bottom: 16px; display: flex; align-items: center; justify-content: center; color: var(--color-text-muted); font-size: 0.875rem; }
+    .project-links { display: flex; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-border); }
+    .project-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 600; padding: 8px 14px; border-radius: var(--radius); transition: all var(--transition); }
+    .project-link-primary { background: var(--color-primary); color: white; }
+    .project-link-primary:hover { background: #1d4ed8; }
+    .project-link-secondary { background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); }
+    .project-link-secondary:hover { border-color: var(--color-primary); color: var(--color-primary); }
+
+    /* Skills */
+    .skills-grid { display: grid; gap: 24px; }
+    @media (min-width: 900px) { .skills-grid { grid-template-columns: repeat(3, 1fr); } }
+    .skill-category { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 24px; }
+    .skill-category-title { font-size: 1rem; font-weight: 600; color: var(--color-text); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .skill-category-title i { color: var(--color-primary); }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag { font-size: 0.8125rem; font-weight: 500; padding: 8px 14px; background: var(--color-bg-alt); color: var(--color-text-secondary); border: 1px solid var(--color-border); border-radius: var(--radius); transition: all var(--transition); }
+    .skill-tag:hover { background: var(--color-primary-bg); border-color: var(--color-primary); color: var(--color-primary); }
+
+    /* GitHub Repos */
+    .repo-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 20px; transition: all var(--transition); text-decoration: none; color: inherit; display: block; }
+    .repo-card:hover { border-color: var(--color-primary); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .repo-name { font-weight: 600; font-size: 1rem; color: var(--color-text); margin-bottom: 6px; }
+    .repo-desc { font-size: 0.875rem; color: var(--color-text-secondary); margin-bottom: 12px; line-height: 1.5; }
+    .repo-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.75rem; color: var(--color-text-muted); }
+    .repo-meta span { display: inline-flex; align-items: center; gap: 4px; }
+
+    /* Education */
+    .edu-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 28px; }
+    .edu-degree { font-size: 1.125rem; font-weight: 600; color: var(--color-text); margin-bottom: 6px; }
+    .edu-meta { font-size: 0.9375rem; color: var(--color-text-secondary); margin-bottom: 16px; }
+    .edu-coursework { font-size: 0.9375rem; color: var(--color-text-secondary); line-height: 1.7; }
+
+    /* Contact */
+    .contact-grid { display: grid; gap: 32px; }
+    @media (min-width: 900px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+    .contact-info h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
+    .contact-info p { color: var(--color-text-secondary); margin-bottom: 24px; }
+    .contact-links { display: flex; flex-direction: column; gap: 12px; }
+    .contact-link { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); font-size: 0.9375rem; color: var(--color-text); font-weight: 500; transition: all var(--transition); }
+    .contact-link:hover { border-color: var(--color-primary); background: var(--color-primary-bg); color: var(--color-primary); }
+    .contact-link i { width: 22px; color: var(--color-primary); font-size: 1.125rem; }
+
+    .contact-form { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 28px; }
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-size: 0.875rem; font-weight: 500; color: var(--color-text); margin-bottom: 6px; }
+    .form-input { width: 100%; padding: 12px 16px; font-size: 0.9375rem; font-family: inherit; color: var(--color-text); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius); transition: all var(--transition); }
+    .form-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-bg); }
+    .form-input::placeholder { color: var(--color-text-muted); }
+    .form-submit { width: 100%; padding: 14px 24px; font-size: 0.9375rem; font-weight: 600; font-family: inherit; color: white; background: var(--color-primary); border: none; border-radius: var(--radius); cursor: pointer; transition: all var(--transition); }
+    .form-submit:hover { background: #1d4ed8; }
+    .form-note { font-size: 0.75rem; color: var(--color-text-muted); margin-top: 16px; text-align: center; }
+
+    /* Footer */
+    .site-footer { padding: 40px 0; border-top: 1px solid var(--color-border); text-align: center; }
+    .footer-content { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .footer-social { display: flex; gap: 16px; }
+    .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--color-border); border-radius: var(--radius); color: var(--color-text-secondary); transition: all var(--transition); }
+    .footer-social a:hover { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-primary-bg); }
+    .footer-text { font-size: 0.875rem; color: var(--color-text-muted); }
+    .footer-text a { color: var(--color-text-muted); }
+    .footer-text a:hover { color: var(--color-primary); }
+
+    /* Print styles */
+    @media print {
+      .site-header, .hero-social, .hero-actions, .contact-form, .footer-social, .btn { display: none !important; }
+      section { page-break-inside: avoid; }
+      .card, .cert-card, .repo-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+      body { font-size: 11pt; line-height: 1.5; }
+      .hero { padding: 40px 0; }
+      section { padding: 40px 0; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+
+    /* Focus visible */
+    :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Mahmoud Hamed - Home">MAHMOUD<span>.</span></a>
+      <nav class="nav" role="navigation" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#certs">Certificates</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#github">Repositories</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="header-cta">Get in Touch</a>
+      <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMobileMenu()">
+        <i class="fa-solid fa-bars" id="menuIcon"></i>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#certs">Certificates</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#github">Repositories</a>
+      <a href="#education">Education</a>
+      <a href="#contact" class="header-cta">Get in Touch</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="hero-badge"><i class="fa-solid fa-shield-halved"></i> SOC Analyst & Cybersecurity Engineer</span>
+            <h1 id="hero-title">Mahmoud Hamed<span>.</span></h1>
+            <p>SOC Tier 1 Analyst & Cybersecurity Engineer focused on Blue Team operations, Incident Response, and Digital Forensics. Hands-on with SIEM platforms (QRadar, Splunk, Wazuh), threat detection, and evidence handling. Based in Cairo, Egypt — open to remote opportunities.</p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-folder-open"></i> View Projects</a>
+              <a href="#contact" class="btn btn-secondary"><i class="fa-solid fa-envelope"></i> Contact Me</a>
+              <a href="https://github.com/mahmoud-hamed-sec" target="_blank" rel="noopener" class="btn btn-outline"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+            <div class="hero-social">
+              <a href="https://www.linkedin.com/in/mahmoud-hamed22" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+              <a href="mailto:22ma7m0ud10@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+              <a href="https://tryhackme.com/p/Mahmoudx22" target="_blank" rel="noopener"><i class="fa-solid fa-flag"></i> TryHackMe (Top 8%)</a>
+              <a href="https://cyberdefenders.org/p/Mahmoud_Hamed" target="_blank" rel="noopener"><i class="fa-solid fa-shield-halved"></i> CyberDefenders</a>
+              <a href="https://github.com/mahmoud-hamed-sec" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+          </div>
+          <div class="hero-image">
+            <img src="me.jpg" alt="Mahmoud Hamed — SOC Analyst" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-label">About Me</span>
+          <h2 id="about-title" class="section-title">Who I Am</h2>
+          <p class="section-desc">Fourth-year Cybersecurity student at Menoufia University with hands-on experience through Cisco Networking Academy, NTI, Orange Digital Center, and IEEE. Passionate about Blue Team operations and turning security concepts into practical defense.</p>
+        </header>
+        <div class="about-grid">
+          <div>
+            <div class="about-text">
+              <p>I'm a SOC Tier 1 / Cybersecurity Engineer with practical exposure through multiple training programs and real-world simulations. My focus is on defensive security — log analysis, alert triage, threat detection, and incident response. I learn by doing: labs, CTFs, and practical projects.</p>
+              <p>Currently completing my B.Sc. in Computers & Information at Menoufia University (GPA 3.08, expected graduation 2027). Actively seeking junior SOC Analyst or Cybersecurity Engineer roles where I can contribute to security operations and grow as a Blue Teamer.</p>
+            </div>
+            <div class="about-highlights">
+              <div class="highlight"><i class="fa-solid fa-location-dot"></i><span class="highlight-text">Based in Cairo, Egypt — open to remote & hybrid</span></div>
+              <div class="highlight"><i class="fa-solid fa-desktop"></i><span class="highlight-text">Comfortable on Linux & Windows environments</span></div>
+              <div class="highlight"><i class="fa-solid fa-bug"></i><span class="highlight-text">Building skills in Incident Response & DFIR</span></div>
+              <div class="highlight"><i class="fa-solid fa-shield"></i><span class="highlight-text">Focused on Blue Team practices & SOC operations</span></div>
+            </div>
+          </div>
+          <aside class="about-sidebar">
+            <div class="sidebar-card">
+              <h3 class="sidebar-title"><i class="fa-solid fa-link"></i> Quick Links</h3>
+              <div class="sidebar-links">
+                <a href="https://www.linkedin.com/in/mahmoud-hamed22" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                <a href="mailto:22ma7m0ud10@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+                <a href="https://medium.com/@Mahmoud_Hamed" target="_blank" rel="noopener"><i class="fa-brands fa-medium"></i> Medium</a>
+                <a href="https://tryhackme.com/p/Mahmoudx22" target="_blank" rel="noopener"><i class="fa-solid fa-flag"></i> TryHackMe (Top 8%)</a>
+                <a href="https://cyberdefenders.org/p/Mahmoud_Hamed" target="_blank" rel="noopener"><i class="fa-solid fa-shield-halved"></i> CyberDefenders</a>
+                <a href="https://www.credly.com/users/mahmoud-hamed22" target="_blank" rel="noopener"><i class="fa-solid fa-certificate"></i> Credly Badges</a>
+                <a href="https://github.com/mahmoud-hamed-sec" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+              </div>
+            </div>
+            <div class="sidebar-card">
+              <h3 class="sidebar-title"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+              <div class="sidebar-links">
+                <a href="#education"><i class="fa-solid fa-university"></i> Menoufia University — B.Sc. Computers & Information (2023–2027)</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-label">Experience</span>
+          <h2 id="experience-title" class="section-title">Professional Experience</h2>
+          <p class="section-desc">Hands-on training and practical simulations through leading cybersecurity programs in Egypt.</p>
+        </header>
+        <div class="timeline" role="list">
+          <article class="timeline-item" role="listitem">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <span class="timeline-date">Sep 2024 – Oct 2024</span>
+            <h3 class="timeline-role">Cybersecurity & SOC Analyst Trainee</h3>
+            <p class="timeline-org">Orange Digital Center (ODC) — Cairo, Egypt</p>
+            <ul class="timeline-bullets">
+              <li>Completed Cisco's Junior Cybersecurity Analyst career path (network fundamentals, security operations, hardening).</li>
+              <li>Used QRadar & Splunk to monitor traffic, analyze alerts, and support incident response workflows.</li>
+              <li>Participated in Red/Blue team simulation using Wireshark, Snort, Metasploit (Red); Wireshark, NetworkMiner, Snort, Yara, FTK Imager, Autopsy (Blue).</li>
+              <li>Mapped detection rules to MITRE ATT&CK framework for threat-informed defense.</li>
+            </ul>
+          </article>
+          <article class="timeline-item" role="listitem">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <span class="timeline-date">Jul 2024 – Sep 2024</span>
+            <h3 class="timeline-role">CyberOps Associate</h3>
+            <p class="timeline-org">National Telecommunication Institute (NTI) — Cairo, Egypt</p>
+            <ul class="timeline-bullets">
+              <li>Hands-on security monitoring, threat intelligence, and vulnerability assessment.</li>
+              <li>Introductory malware analysis & digital forensics as part of Cisco CyberOps Associate curriculum.</li>
+              <li>Analyzed traffic logs; performed initial SOC triage in simulated environments.</li>
+            </ul>
+          </article>
+          <article class="timeline-item" role="listitem">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <span class="timeline-date">Mar 2023 – Present</span>
+            <h3 class="timeline-role">Cybersecurity Core Member</h3>
+            <p class="timeline-org">IEEE Menoufia Student Branch — Menoufia, Egypt</p>
+            <ul class="timeline-bullets">
+              <li>Completed IEEE training in Linux, cryptography, and networking fundamentals.</li>
+              <li>Reviewed student tasks (IEEE Academy) and helped organize local security events and workshops.</li>
+              <li>Mentored junior members in cybersecurity fundamentals and CTF preparation.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certs" aria-labelledby="certs-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-label">Certificates</span>
+          <h2 id="certs-title" class="section-title">Certifications & Training</h2>
+          <p class="section-desc">Industry-recognized certifications and specialized training programs completed.</p>
+        </header>
+        <div class="cert-grid">
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-certificate"></i></div>
+            <h3 class="cert-title">Junior Cybersecurity Analyst Career Path</h3>
+            <p class="cert-provider">Cisco Networking Academy</p>
+            <a href="https://www.credly.com/badges/c4f1f687-1a79-48f1-8fa4-710c458dfa10/public_url" target="_blank" rel="noopener" class="cert-link">View on Credly <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-shield"></i></div>
+            <h3 class="cert-title">CyberOps Associate</h3>
+            <p class="cert-provider">Cisco / NTI</p>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-brands fa-linux"></i></div>
+            <h3 class="cert-title">Linux 101</h3>
+            <p class="cert-provider">TCM Security</p>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-flag"></i></div>
+            <h3 class="cert-title">TryHackMe — Pre-Security & Intro Paths</h3>
+            <p class="cert-provider">TryHackMe (Top 8% Global)</p>
+            <a href="https://tryhackme.com/p/Mahmoudx22" target="_blank" rel="noopener" class="cert-link">View Profile <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-user-shield"></i></div>
+            <h3 class="cert-title">SOC Fundamentals (SEC450)</h3>
+            <p class="cert-provider">Netriders Academy</p>
+            <a href="https://www.linkedin.com/posts/mahmoud-hamed22_cybersecurity-soc-blueteam-activity-7433033352024125441-Z4ln" target="_blank" rel="noopener" class="cert-link">LinkedIn Post <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <h3 class="cert-title">Digital Forensics Fundamentals</h3>
+            <p class="cert-provider">Netriders Academy</p>
+            <a href="https://www.linkedin.com/posts/mahmoud-hamed22_%D8%A7%D9%84%D8%AD%D9%85%D8%AF-%D9%84%D9%84%D9%87-%D8%B3%D8%B9%D9%8A%D8%AF-%D8%AC%D8%AF%D8%A7-%D8%A5%D9%86%D9%8A-%D8%A3%D8%B4%D8%A7%D8%B1%D9%83-%D9%85%D8%B9%D8%A7%D9%83%D9%85-%D8%A5%D9%86%D9%8A-activity-7453862964530696193-FBT3" target="_blank" rel="noopener" class="cert-link">LinkedIn Post <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-network-wired"></i></div>
+            <h3 class="cert-title">Fortinet NSE 4 Certified in FortiOS 7.6</h3>
+            <p class="cert-provider">Fortinet</p>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-network-wired"></i></div>
+            <h3 class="cert-title">FortiOS 7.6 Administrator</h3>
+            <p class="cert-provider">Fortinet</p>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-book"></i></div>
+            <h3 class="cert-title">CompTIA Security+ / Network+ / Linux+</h3>
+            <p class="cert-provider">Training in Progress</p>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-building-columns"></i></div>
+            <h3 class="cert-title">DEPI — Business English R3 & Leadership</h3>
+            <p class="cert-provider">Digital Egypt Pioneers Initiative</p>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-building"></i></div>
+            <h3 class="cert-title">Orange Digital Center — SOC Analyst Trainee</h3>
+            <p class="cert-provider">ODC / AMIT Learning</p>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+            <h3 class="cert-title">IEEE Certificate 50</h3>
+            <p class="cert-provider">IEEE Menoufia SB</p>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-trophy"></i></div>
+            <h3 class="cert-title">Cyber Talants / Cyber Ops Certificates</h3>
+            <p class="cert-provider">Specialized Training</p>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-server"></i></div>
+            <h3 class="cert-title">Windows Server Administration</h3>
+            <p class="cert-provider">NTI — AD, DNS, DHCP, GPO, IIS, NLB, Failover Clustering</p>
+          </article>
+          <article class="cert-card">
+            <div class="cert-icon"><i class="fa-solid fa-link"></i></div>
+            <h3 class="cert-title">All Credly Badges</h3>
+            <p class="cert-provider">mahmoud-hamed22</p>
+            <a href="https://www.credly.com/users/mahmoud-hamed22" target="_blank" rel="noopener" class="cert-link">View All <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-label">Projects</span>
+          <h2 id="projects-title" class="section-title">Featured Projects</h2>
+          <p class="section-desc">Practical cybersecurity projects demonstrating Blue Team, DFIR, and SOC capabilities.</p>
+        </header>
+        <div class="grid-3">
+          <!-- Row 1 -->
+          <article class="card project-card card-link" onclick="window.open('https://www.linkedin.com/posts/mahmoud-hamed22_amit-orangedigitalcenter-dfir-activity-7264755698754891777-V0OR','_blank')">
+            <div class="card-icon"><i class="fa-solid fa-users"></i></div>
+            <h3 class="card-title">Red/Blue Team Simulation</h3>
+            <p class="card-text">Offensive/defensive exercise at Orange Digital Center. Red: Nmap, Nessus, Wireshark, Metasploit. Blue: Wireshark, NetworkMiner, Snort, Yara, FTK Imager, Autopsy. MITRE ATT&CK mapping.</p>
+            <div class="card-tags">
+              <span class="tag">Red Team</span>
+              <span class="tag">Blue Team</span>
+              <span class="tag">MITRE ATT&CK</span>
+              <span class="tag">ODC</span>
+            </div>
+            <div class="card-footer"><span>ODC / AMIT</span><span class="card-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Case Notes</span></div>
+          </article>
+
+          <article class="card project-card card-link" onclick="window.open('https://www.linkedin.com/posts/mahmoud-hamed22_%D8%A7%D9%84%D8%AD%D9%85%D8%AF-%D9%84%D9%84%D9%87-%D8%B3%D8%B9%D9%8A%D8%AF-%D8%AC%D8%AF%D8%A7-%D8%A5%D9%86%D9%8A-%D8%A3%D8%B4%D8%A7%D8%B1%D9%83-%D9%85%D8%B9%D8%A7%D9%83%D9%85-%D8%A5%D9%86%D9%8A-activity-7453862964530696193-FBT3','_blank')">
+            <div class="card-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <h3 class="card-title">Forensics Labs Challenges</h3>
+            <p class="card-text">Hands-on DFIR scenarios: evidence acquisition, log review, vulnerability management using QRadar & Splunk. Documented findings for collaboration and reporting.</p>
+            <div class="card-tags">
+              <span class="tag">DFIR</span>
+              <span class="tag">QRadar</span>
+              <span class="tag">Splunk</span>
+              <span class="tag">Autopsy</span>
+            </div>
+            <div class="card-footer"><span>Netriders</span><span class="card-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Write-up</span></div>
+          </article>
+
+          <article class="card project-card card-link" onclick="window.open('https://tryhackme.com/p/Mahmoudx22','_blank')">
+            <div class="card-icon"><i class="fa-solid fa-flag"></i></div>
+            <h3 class="card-title">FDC CTF Participation (2025)</h3>
+            <p class="card-text">Placed 26th in FDC CTF. Tackled network forensics, exploitation, and cryptography challenges using Kali, Wireshark, Autopsy.</p>
+            <div class="card-tags">
+              <span class="tag">CTF</span>
+              <span class="tag">Forensics</span>
+              <span class="tag">Top 26</span>
+              <span class="tag">TryHackMe 8%</span>
+            </div>
+            <div class="card-footer"><span>FDC CTF</span><span class="card-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Profile</span></div>
+          </article>
+
+          <!-- Row 2 -->
+          <article class="card project-card card-link" onclick="window.open('https://www.linkedin.com/posts/mahmoud-hamed22_cybersecurity-wazuh-siem-activity-7379873266275885056-nGf1','_blank')">
+            <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h3 class="card-title">Wazuh SIEM Home Lab</h3>
+            <p class="card-text">3 VMs (Wazuh Manager, Web Server, Attacker). File integrity monitoring on /root, AlienVault OTX feed integration, Active Response blocking malicious IPs, custom Sigma rules for threat detection.</p>
+            <div class="card-tags">
+              <span class="tag">Wazuh</span>
+              <span class="tag">SIEM</span>
+              <span class="tag">Active Response</span>
+              <span class="tag">Sigma</span>
+            </div>
+            <div class="card-footer"><span>DEPI</span><span class="card-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i> View on LinkedIn</span></div>
+          </article>
+
+          <article class="card project-card card-link" onclick="window.open('https://www.linkedin.com/posts/mahmoud-hamed22_project-decumentation-activity-7401637097348026368-4UE2','_blank')">
+            <div class="card-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+            <h3 class="card-title">Phishing IR Playbook (DEPI)</h3>
+            <p class="card-text">Structured phishing incident response playbook: detection → IOC enrichment → containment → reporting. Includes video walkthrough, PPTX playbook, and documentation on Google Drive.</p>
+            <div class="card-tags">
+              <span class="tag">Phishing IR</span>
+              <span class="tag">Playbook</span>
+              <span class="tag">DEPI</span>
+              <span class="tag">IOC</span>
+            </div>
+            <div class="card-footer"><span>DEPI</span><span class="card-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i> View on LinkedIn</span></div>
+          </article>
+
+          <article class="card project-card card-link" onclick="window.open('https://www.linkedin.com/posts/mahmoud-hamed22_fortinet-fortigate-cybersecurity-ugcPost-7522293212355448832-v3wt/','_blank')">
+            <div class="card-icon"><i class="fa-solid fa-network-wired"></i></div>
+            <h3 class="card-title">Fortinet Graduation Project</h3>
+            <p class="card-text">Multi-site enterprise network in GNS3: FortiGate HA, SD-WAN, VPN, multi-branch HQ design for a real company scenario. FortiOS 7.6, HA, SD-WAN, IPsec VPN.</p>
+            <div class="card-tags">
+              <span class="tag">Fortinet</span>
+              <span class="tag">GNS3</span>
+              <span class="tag">SD-WAN</span>
+              <span class="tag">HA</span>
+            </div>
+            <div class="card-footer"><span>Graduation</span><span class="card-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i> View on LinkedIn</span></div>
+          </article>
+
+          <!-- Row 3 -->
+          <article class="card project-card card-link" onclick="window.open('https://www.linkedin.com/posts/mahmoud-hamed22_windowsserver-systemadministration-itinfrastructure-share-7503742058499645440-oz4i/','_blank')">
+            <div class="card-icon"><i class="fa-solid fa-server"></i></div>
+            <h3 class="card-title">Windows Server Graduation Project</h3>
+            <p class="card-text">Secure, centralized & highly available Windows Server infrastructure for Alrowad Pharmaceuticals: AD, GPO, DNS, DHCP, IIS, NLB, Failover Clustering.</p>
+            <div class="card-tags">
+              <span class="tag">Windows Server</span>
+              <span class="tag">Active Directory</span>
+              <span class="tag">Clustering</span>
+              <span class="tag">GPO</span>
+            </div>
+            <div class="card-footer"><span>Graduation</span><span class="card-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i> View on LinkedIn</span></div>
+          </article>
+
+          <article class="card project-card card-link" onclick="window.open('https://cyberdefenders.org/p/Mahmoud_Hamed','_blank')">
+            <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3 class="card-title">CyberDefenders DFIR Labs</h3>
+            <p class="card-text">Digital forensics challenges: memory analysis, disk forensics, malware analysis, network forensics, log analysis. Hands-on with industry-standard tools.</p>
+            <div class="card-tags">
+              <span class="tag">DFIR</span>
+              <span class="tag">Memory</span>
+              <span class="tag">Disk</span>
+              <span class="tag">Malware</span>
+            </div>
+            <div class="card-footer"><span>CyberDefenders</span><span class="card-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Profile</span></div>
+          </article>
+
+          <article class="card project-card card-link" onclick="window.open('https://github.com/mahmoud-hamed-sec/phishing-ir-playbook','_blank')">
+            <div class="card-icon"><i class="fa-brands fa-github"></i></div>
+            <h3 class="card-title">Phishing IR Playbook (GitHub)</h3>
+            <p class="card-text">Structured phishing incident response playbook with detection rules, IOC enrichment scripts, containment procedures, and reporting templates. Google Drive links for video, PPTX, docs.</p>
+            <div class="card-tags">
+              <span class="tag">GitHub</span>
+              <span class="tag">Phishing</span>
+              <span class="tag">Playbook</span>
+              <span class="tag">Open Source</span>
+            </div>
+            <div class="card-footer"><span>GitHub Repo</span><span class="card-link-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Repository</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-label">Skills</span>
+          <h2 id="skills-title" class="section-title">Technical Skills</h2>
+          <p class="section-desc">Core competencies developed through training, labs, and practical projects.</p>
+        </header>
+        <div class="skills-grid">
+          <div class="skill-category">
+            <h3 class="skill-category-title"><i class="fa-solid fa-network-wired"></i> SIEM & Monitoring</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Splunk (beginner)</span>
+              <span class="skill-tag">QRadar (beginner)</span>
+              <span class="skill-tag">Wazuh</span>
+              <span class="skill-tag">ELK Stack (basics)</span>
+              <span class="skill-tag">Sigma Rules</span>
+              <span class="skill-tag">KQL / SPL</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3 class="skill-category-title"><i class="fa-solid fa-shield"></i> Incident Response & DFIR</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Phishing IR Playbook</span>
+              <span class="skill-tag">IOC Enrichment (VT, URLScan)</span>
+              <span class="skill-tag">Autopsy / FTK Imager</span>
+              <span class="skill-tag">Volatility (basics)</span>
+              <span class="skill-tag">NetworkMiner</span>
+              <span class="skill-tag">Wireshark</span>
+              <span class="skill-tag">Evidence Handling</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3 class="skill-category-title"><i class="fa-solid fa-terminal"></i> Infrastructure & Scripting</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Python (scripts)</span>
+              <span class="skill-tag">Bash</span>
+              <span class="skill-tag">PowerShell (basics)</span>
+              <span class="skill-tag">Linux / Windows</span>
+              <span class="skill-tag">Active Directory</span>
+              <span class="skill-tag">DNS / DHCP / GPO</span>
+              <span class="skill-tag">Docker (basics)</span>
+              <span class="skill-tag">GNS3 / Packet Tracer</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3 class="skill-category-title"><i class="fa-solid fa-bug"></i> Threat Detection & Hunting</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">MITRE ATT&CK Mapping</span>
+              <span class="skill-tag">Sigma Rule Writing</span>
+              <span class="skill-tag">KQL / SPL Queries</span>
+              <span class="skill-tag">YARA (basics)</span>
+              <span class="skill-tag">VirusTotal / URLScan</span>
+              <span class="skill-tag">AlienVault OTX</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3 class="skill-category-title"><i class="fa-solid fa-lock"></i> Network & Endpoint Security</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Nmap / Nessus</span>
+              <span class="skill-tag">Snort / Suricata</span>
+              <span class="skill-tag">Metasploit (labs)</span>
+              <span class="skill-tag">FortiGate / FortiOS</span>
+              <span class="skill-tag">TCP/IP, UDP, ICMP</span>
+              <span class="skill-tag">Vuln Assessment</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3 class="skill-category-title"><i class="fa-solid fa-brain"></i> Soft Skills</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Attention to Detail</span>
+              <span class="skill-tag">Problem Solving</span>
+              <span class="skill-tag">Team Collaboration</span>
+              <span class="skill-tag">Time Management</span>
+              <span class="skill-tag">Task Reviewing</span>
+              <span class="skill-tag">Mentoring</span>
+              <span class="skill-tag">Technical Writing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GitHub Repositories -->
+    <section id="github" aria-labelledby="github-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-label">GitHub</span>
+          <h2 id="github-title" class="section-title">Repositories</h2>
+          <p class="section-desc">Open-source projects and practical implementations. All repositories contain documentation and runnable code.</p>
+        </header>
+        <div class="grid-3">
+          <a href="https://github.com/mahmoud-hamed-sec/phishing-ir-playbook" target="_blank" rel="noopener" class="repo-card">
+            <h3 class="repo-name">phishing-ir-playbook</h3>
+            <p class="repo-desc">Structured phishing incident response playbook with detection rules, IOC enrichment scripts, containment procedures, and reporting templates.</p>
+            <div class="repo-meta"><span><i class="fa-solid fa-file-code"></i> Python / Markdown</span><span><i class="fa-solid fa-star"></i> 0</span></div>
+          </a>
+          <a href="https://github.com/mahmoud-hamed-sec/red-blue-team-simulation" target="_blank" rel="noopener" class="repo-card">
+            <h3 class="repo-name">red-blue-team-simulation</h3>
+            <p class="repo-desc">Full Red vs Blue vs Purple team simulation with MITRE ATT&CK mapping, detection rules, and attack/defense procedures.</p>
+            <div class="repo-meta"><span><i class="fa-solid fa-file-code"></i> Markdown / YAML</span><span><i class="fa-solid fa-star"></i> 0</span></div>
+          </a>
+          <a href="https://github.com/mahmoud-hamed-sec/wazuh-siem-home-lab" target="_blank" rel="noopener" class="repo-card">
+            <h3 class="repo-name">wazuh-siem-home-lab</h3>
+            <p class="repo-desc">Wazuh SIEM lab with FIM, AlienVault OTX integration, Active Response, custom Sigma rules, and detection queries.</p>
+            <div class="repo-meta"><span><i class="fa-solid fa-file-code"></i> YAML / Python</span><span><i class="fa-solid fa-star"></i> 0</span></div>
+          </a>
+          <a href="https://github.com/mahmoud-hamed-sec/ctf-writeups" target="_blank" rel="noopener" class="repo-card">
+            <h3 class="repo-name">ctf-writeups</h3>
+            <p class="repo-desc">CTF write-ups: TryHackMe (Top 8%), FDC CTF 26th place, CyberDefenders forensics challenges.</p>
+            <div class="repo-meta"><span><i class="fa-solid fa-file-code"></i> Markdown</span><span><i class="fa-solid fa-star"></i> 0</span></div>
+          </a>
+          <a href="https://github.com/mahmoud-hamed-sec/threat-hunting-queries" target="_blank" rel="noopener" class="repo-card">
+            <h3 class="repo-name">threat-hunting-queries</h3>
+            <p class="repo-desc">KQL, Sigma, SPL detection queries mapped to MITRE ATT&CK tactics for threat hunting and detection engineering.</p>
+            <div class="repo-meta"><span><i class="fa-solid fa-file-code"></i> KQL / Sigma / SPL</span><span><i class="fa-solid fa-star"></i> 0</span></div>
+          </a>
+          <a href="https://github.com/mahmoud-hamed-sec/security-training-materials" target="_blank" rel="noopener" class="repo-card">
+            <h3 class="repo-name">security-training-materials</h3>
+            <p class="repo-desc">Course slides, labs & assessments for Security+, CyberOps, Networking Fundamentals (English/Arabic).</p>
+            <div class="repo-meta"><span><i class="fa-solid fa-file-code"></i> Markdown / Slides</span><span><i class="fa-solid fa-star"></i> 0</span></div>
+          </a>
+        </div>
+        <div style="text-align: center; margin-top: 24px;">
+          <a href="https://github.com/mahmoud-hamed-sec" target="_blank" rel="noopener" class="btn btn-outline"><i class="fa-brands fa-github"></i> View All Repositories</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" aria-labelledby="education-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-label">Education</span>
+          <h2 id="education-title" class="section-title">Academic Background</h2>
+        </header>
+        <div class="edu-card">
+          <h3 class="edu-degree">Menoufia University — Faculty of Computers & Information</h3>
+          <p class="edu-meta">B.Sc. Computers & Information | Oct 2023 – May 2027 (Expected) | GPA: 3.08</p>
+          <p class="edu-coursework"><strong>Relevant Coursework:</strong> Programming (C++, Java, Python), Cybersecurity (Network Security, Ethical Hacking, Cryptography Basics, Linux Security), Networking (TCP/IP, Cisco Academy), Data Analysis (Power BI / DAX). <strong>Tools:</strong> Wireshark, Nmap, Kali Linux, Power BI, GNS3, Packet Tracer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-label">Contact</span>
+          <h2 id="contact-title" class="section-title">Get in Touch</h2>
+          <p class="section-desc">Open to internships, junior SOC Analyst roles, and security engineering positions. Based in Cairo, Egypt — available for remote work.</p>
+        </header>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h2>Let's Connect</h2>
+            <p>I'm always interested in hearing about new opportunities, security projects, or just connecting with fellow Blue Teamers.</p>
+            <div class="contact-links">
+              <a href="mailto:22ma7m0ud10@gmail.com" class="contact-link"><i class="fa-solid fa-envelope"></i> 22ma7m0ud10@gmail.com</a>
+              <a href="https://www.linkedin.com/in/mahmoud-hamed22" target="_blank" rel="noopener" class="contact-link"><i class="fa-brands fa-linkedin"></i> linkedin.com/in/mahmoud-hamed22</a>
+              <a href="https://medium.com/@Mahmoud_Hamed" target="_blank" rel="noopener" class="contact-link"><i class="fa-brands fa-medium"></i> @Mahmoud_Hamed</a>
+              <a href="https://tryhackme.com/p/Mahmoudx22" target="_blank" rel="noopener" class="contact-link"><i class="fa-solid fa-flag"></i> TryHackMe — Top 8% Global</a>
+              <a href="https://cyberdefenders.org/p/Mahmoud_Hamed" target="_blank" rel="noopener" class="contact-link"><i class="fa-solid fa-shield-halved"></i> CyberDefenders — DFIR Labs</a>
+              <a href="https://www.credly.com/users/mahmoud-hamed22" target="_blank" rel="noopener" class="contact-link"><i class="fa-solid fa-certificate"></i> Credly Badges</a>
+              <a href="https://github.com/mahmoud-hamed-sec" target="_blank" rel="noopener" class="contact-link"><i class="fa-brands fa-github"></i> github.com/mahmoud-hamed-sec</a>
+            </div>
+          </div>
+          <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID_HERE" method="POST" novalidate>
+            <h3 class="form-title" style="font-size:1.125rem;font-weight:600;margin-bottom:20px;color:var(--color-text)">Send a Message</h3>
+            <div class="form-group">
+              <label for="name" class="form-label">Name</label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="Your name" required aria-required="true">
+            </div>
+            <div class="form-group">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com" required aria-required="true">
+            </div>
+            <input type="hidden" name="_subject" value="Portfolio Contact Form">
+            <div class="form-group">
+              <label for="message" class="form-label">Message</label>
+              <textarea id="message" name="message" class="form-input" rows="5" placeholder="Tell me about your project, role, or just say hi..." required aria-required="true"></textarea>
+            </div>
+            <button type="submit" class="form-submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+            <p class="form-note">Powered by Formspree. Replace <code>YOUR_FORM_ID_HERE</code> with your actual Formspree form ID.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-content">
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/mahmoud-hamed22" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/mahmoud-hamed-sec" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://medium.com/@Mahmoud_Hamed" target="_blank" rel="noopener" aria-label="Medium"><i class="fa-brands fa-medium"></i></a>
+        <a href="https://tryhackme.com/p/Mahmoudx22" target="_blank" rel="noopener" aria-label="TryHackMe"><i class="fa-solid fa-flag"></i></a>
+        <a href="https://cyberdefenders.org/p/Mahmoud_Hamed" target="_blank" rel="noopener" aria-label="CyberDefenders"><i class="fa-solid fa-shield-halved"></i></a>
+      </div>
+      <p class="footer-text">&copy; <span id="year"></span> Mahmoud Hamed — Built with a professional cybersecurity aesthetic.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('menuIcon');
+      const btn = document.querySelector('.mobile-menu-btn');
+      const isOpen = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen);
+      icon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    }
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.remove('open');
+        document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', 'false');
+        document.getElementById('menuIcon').className = 'fa-solid fa-bars';
+      });
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Add click handlers for project cards (since they use onclick)
+    document.querySelectorAll('.project-card[onclick]').forEach(card => {
+      card.style.cursor = 'pointer';
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.click();
+        }
+      });
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `View project: ${card.querySelector('.card-title')?.textContent}`);
+    });
+  </script>
+</body>
+</html>
