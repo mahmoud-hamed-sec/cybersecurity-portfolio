@@ -98,7 +98,7 @@
     .mobile-menu-btn { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--color-border); background: var(--color-surface); border-radius: var(--radius); color: var(--color-text); cursor: pointer; transition: all var(--transition); }
     .mobile-menu-btn:hover { background: var(--color-bg-alt); border-color: var(--color-border-strong); }
 
-    @media (min-width: 768px) {
+    @media (min-width: 1100px) {
       .nav { display: flex; }
       .header-cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--color-primary); color: white; font-weight: 600; font-size: 0.875rem; border-radius: var(--radius); transition: all var(--transition); }
       .header-cta:hover { background: #1d4ed8; color: white; transform: translateY(-1px); box-shadow: var(--shadow-md); }
@@ -110,7 +110,7 @@
     .mobile-menu.open { display: block; }
     .mobile-menu a { display: block; padding: 12px 0; font-weight: 500; color: var(--color-text); border-bottom: 1px solid var(--color-border); }
     .mobile-menu a:last-child { border-bottom: none; }
-    .mobile-menu .header-cta { display: inline-flex; margin-top: 12px; }
+    .mobile-menu .header-cta { display: flex; justify-content: center; margin-top: 12px; border-bottom: none; padding: 12px 20px; }
 
     /* Hero */
 .hero { padding: 80px 0 60px; }
@@ -213,6 +213,23 @@
     .cert-btn-secondary:hover { border-color: var(--color-primary); color: var(--color-primary); }
     .cert-link { margin-top: auto; align-self: flex-start; }
     .cert-link:hover { text-decoration: underline; }
+    .cert-preview { display: block; width: 100%; aspect-ratio: 4/3; border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; background: var(--color-bg-alt); margin-bottom: 14px; transition: all var(--transition); }
+    .cert-preview img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .cert-preview:hover { border-color: var(--color-primary); }
+    .cert-preview:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+    .mobile-menu { max-height: calc(100vh - 64px); overflow-y: auto; }
+    .project-links, .footer-social { flex-wrap: wrap; }
+    @media (max-width: 599px) {
+      .cert-card { padding: 16px; }
+      .cert-actions { gap: 8px; }
+      .cert-btn { flex: 1 1 auto; min-height: 44px; padding: 10px 12px; }
+      .cert-link { min-height: 44px; padding: 8px 0; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .cert-btn { white-space: normal; }
+      .about-highlights { grid-template-columns: 1fr; }
+    }
 
     /* Projects */
     .project-card { position: relative; }
@@ -412,36 +429,74 @@
         <div class="timeline" role="list">
           <article class="timeline-item" role="listitem">
             <span class="timeline-marker" aria-hidden="true"></span>
-            <span class="timeline-date">Sep 2024 – Oct 2024</span>
-            <h3 class="timeline-role">Cybersecurity & SOC Analyst Trainee</h3>
-            <p class="timeline-org">Orange Digital Center (ODC) — Cairo, Egypt</p>
+            <span class="timeline-date">Sep 2026 â€“ Nov 2026 Â· 3 mos Â· NTI Â· On-site</span>
+            <h3 class="timeline-role">Fortinet Trainee</h3>
+            <p class="timeline-org">National Telecommunication Institute (NTI) Â· Full-time</p>
             <ul class="timeline-bullets">
-              <li>Completed Cisco's Junior Cybersecurity Analyst career path (network fundamentals, security operations, hardening).</li>
-              <li>Used QRadar & Splunk to monitor traffic, analyze alerts, and support incident response workflows.</li>
-              <li>Participated in Red/Blue team simulation using Wireshark, Snort, Metasploit (Red); Wireshark, NetworkMiner, Snort, Yara, FTK Imager, Autopsy (Blue).</li>
-              <li>Mapped detection rules to MITRE ATT&CK framework for threat-informed defense.</li>
+              <li>Completed 14 hands-on FortiGate labs covering System &amp; Network Settings, Logging &amp; Monitoring, Firewall Policies &amp; NAT, Routing, Authentication, FSSO, Certificate Operations, Antivirus, Web Filtering, IPS &amp; Application Control, IPsec VPN, SD-WAN, High Availability, and Diagnostics &amp; Troubleshooting.</li>
             </ul>
           </article>
           <article class="timeline-item" role="listitem">
             <span class="timeline-marker" aria-hidden="true"></span>
-            <span class="timeline-date">Jul 2024 – Sep 2024</span>
-            <h3 class="timeline-role">CyberOps Associate</h3>
-            <p class="timeline-org">National Telecommunication Institute (NTI) — Cairo, Egypt</p>
+            <span class="timeline-date">Aug 2026 â€“ Sep 2026 Â· 2 mos Â· NTI Â· Remote</span>
+            <h3 class="timeline-role">Windows Server Trainee</h3>
+            <p class="timeline-org">National Telecommunication Institute (NTI) Â· Internship</p>
             <ul class="timeline-bullets">
-              <li>Hands-on security monitoring, threat intelligence, and vulnerability assessment.</li>
-              <li>Introductory malware analysis & digital forensics as part of Cisco CyberOps Associate curriculum.</li>
-              <li>Analyzed traffic logs; performed initial SOC triage in simulated environments.</li>
+              <li>Hands-on training covering AD DS, Group Policy, DNS, DHCP, FSMO, RODC, iSCSI, Failover Clustering, VPN, File Server, VMware, and more.</li>
             </ul>
           </article>
           <article class="timeline-item" role="listitem">
             <span class="timeline-marker" aria-hidden="true"></span>
-            <span class="timeline-date">Mar 2023 – Present</span>
-            <h3 class="timeline-role">Cybersecurity Core Member</h3>
-            <p class="timeline-org">IEEE Menoufia Student Branch — Menoufia, Egypt</p>
+            <span class="timeline-date">Jun 2026 â€“ Nov 2026 Â· 6 mos Â· ITI Â· Remote</span>
+            <h3 class="timeline-role">ITI &amp; CyberTalents Boot Camp</h3>
+            <p class="timeline-org">Information Technology Institute (ITI) Â· Internship</p>
             <ul class="timeline-bullets">
-              <li>Completed IEEE training in Linux, cryptography, and networking fundamentals.</li>
-              <li>Reviewed student tasks (IEEE Academy) and helped organize local security events and workshops.</li>
-              <li>Mentored junior members in cybersecurity fundamentals and CTF preparation.</li>
+              <li>Completed Cisco CCNA and network administration training with Packet Tracer labs covering routing, switching, VLANs, ACLs, NAT, and IP configuration/troubleshooting.</li>
+              <li>Practiced network design, configuration, verification, and troubleshooting.</li>
+              <li>Studied Ethical Hacking, Penetration Testing, Vulnerability Assessment, and Network Security through ITI and CyberTalents.</li>
+            </ul>
+          </article>
+          <article class="timeline-item" role="listitem">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <span class="timeline-date">Jun 2025 â€“ Dec 2025 Â· 7 mos Â· DEPI</span>
+            <h3 class="timeline-role">Incident Response Intern &amp; Team Lead</h3>
+            <p class="timeline-org">Digital Egypt Pioneers Initiative (DEPI) Â· Internship</p>
+            <ul class="timeline-bullets">
+              <li>Worked through the incident handling lifecycle, log analysis, threat detection, and basic digital forensics.</li>
+              <li>Investigated alerts and documented incidents in a simulated SOC environment.</li>
+              <li>Led a team and received recognition through a DEPI Certificate of Appreciation.</li>
+            </ul>
+          </article>
+          <article class="timeline-item" role="listitem">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <span class="timeline-date">Oct 2024 â€“ Nov 2024 Â· 2 mos Â· Orange Digital Center Egypt Â· On-site</span>
+            <h3 class="timeline-role">SOC Analyst Intern</h3>
+            <p class="timeline-org">Orange Digital Center Egypt Â· Internship</p>
+            <ul class="timeline-bullets">
+              <li>Completed the Cisco Junior Cybersecurity Analyst Career Path.</li>
+              <li>Used IBM QRadar and Splunk for traffic monitoring, alert analysis, and incident response support.</li>
+              <li>Participated in red/blue team simulations using Wireshark, Snort, and Metasploit.</li>
+            </ul>
+          </article>
+          <article class="timeline-item" role="listitem">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <span class="timeline-date">Aug 2024 â€“ Sep 2024 Â· 2 mos Â· NTI Â· Cairo/Remote</span>
+            <h3 class="timeline-role">CyberOPS Trainee</h3>
+            <p class="timeline-org">National Telecommunication Institute (NTI) Â· Internship</p>
+            <ul class="timeline-bullets">
+              <li>Completed Cisco CyberOps Associate training and certification.</li>
+              <li>Studied Security Monitoring, Threat Detection, SIEM, Incident Response, Network Intrusion Analysis, Malware Analysis, and Threat Intelligence.</li>
+            </ul>
+          </article>
+          <article class="timeline-item" role="listitem">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <span class="timeline-date">Mar 2024 â€“ Sep 2025 Â· 1 yr 7 mos Â· IEEE Menoufia University Student Branch</span>
+            <h3 class="timeline-role">Cyber Security Core</h3>
+            <p class="timeline-org">IEEE Menoufia University Student Branch Â· Part-time</p>
+            <ul class="timeline-bullets">
+              <li>Completed IEEE cybersecurity training in Linux, cryptography, and networking.</li>
+              <li>Reviewed student tasks as an IEEE Academy mentor.</li>
+              <li>Organized local cybersecurity events and awareness activities.</li>
             </ul>
           </article>
         </div>
@@ -458,6 +513,7 @@
         </header>
         <div class="cert-grid">
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Junior_Cybersecurity_Analyst_Career_Path_certificate_22ma7m0ud10-gmail-com_6cedc383-a0a5-421d-a685-04e6ee864806.pdf" target="_blank" rel="noopener" aria-label="Open Junior Cybersecurity Analyst Career Path certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-09.jpg" loading="lazy" decoding="async" alt="Preview of Junior Cybersecurity Analyst Career Path certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">Junior Cybersecurity Analyst Career Path</h3>
             <p class="cert-provider">Cisco Networking Academy</p>
@@ -467,6 +523,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Networking_Basics_certificate_22ma7m0ud10-gmail-com_2690fc51-6b05-4bdd-8a71-8e5201006645.pdf" target="_blank" rel="noopener" aria-label="Open Networking Basics certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-17.jpg" loading="lazy" decoding="async" alt="Preview of Networking Basics certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">Networking Basics</h3>
             <p class="cert-provider">Cisco Networking Academy</p>
@@ -476,6 +533,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Networking_Devices_and_Initial_Configuration_certificate_22ma7m0ud10-gmail-com_8756c39b-8586-49b5-8d43-5f3362f7d982.pdf" target="_blank" rel="noopener" aria-label="Open Networking Devices and Initial Configuration certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-18.jpg" loading="lazy" decoding="async" alt="Preview of Networking Devices and Initial Configuration certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">Networking Devices and Initial Configuration</h3>
             <p class="cert-provider">Cisco Networking Academy</p>
@@ -485,6 +543,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Introduction_to_Cybersecurity_certificate_22ma7m0ud10-gmail-com_2ad98d01-db17-4f52-ba01-6e847d4234e3.pdf" target="_blank" rel="noopener" aria-label="Open Introduction to Cybersecurity certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-08.jpg" loading="lazy" decoding="async" alt="Preview of Introduction to Cybersecurity certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">Introduction to Cybersecurity</h3>
             <p class="cert-provider">Cisco Networking Academy</p>
@@ -494,6 +553,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Endpoint_Security_certificate_22ma7m0ud10-gmail-com_b6818a32-cb13-4b44-ac2f-5dda6c493988.pdf" target="_blank" rel="noopener" aria-label="Open Endpoint Security certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-07.jpg" loading="lazy" decoding="async" alt="Preview of Endpoint Security certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">Endpoint Security</h3>
             <p class="cert-provider">Cisco Networking Academy</p>
@@ -503,6 +563,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Cybersecurity_Essentials_certificate_22ma7m0ud10-gmail-com_452fd43c-c6e5-44f9-9e6d-551e4de53434.pdf" target="_blank" rel="noopener" aria-label="Open Cybersecurity Essentials certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-06.jpg" loading="lazy" decoding="async" alt="Preview of Cybersecurity Essentials certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">Cybersecurity Essentials</h3>
             <p class="cert-provider">Cisco Networking Academy</p>
@@ -512,6 +573,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Cyber_Threat_Management_certificate_22ma7m0ud10-gmail-com_c1597dcb-2b53-489e-99ce-a7d2895d6f04.pdf" target="_blank" rel="noopener" aria-label="Open Cyber Threat Management certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-05.jpg" loading="lazy" decoding="async" alt="Preview of Cyber Threat Management certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">Cyber Threat Management</h3>
             <p class="cert-provider">Cisco Networking Academy</p>
@@ -521,6 +583,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/_certificate_22ma7m0ud10-gmail-com_2b6864b6-50c2-41e8-a0ee-fce60a5f844d.pdf" target="_blank" rel="noopener" aria-label="Open Ethical Hacker certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-01.jpg" loading="lazy" decoding="async" alt="Preview of Ethical Hacker certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">Ethical Hacker</h3>
             <p class="cert-provider">ND Universities Online &middot; Cisco Networking Academy &middot; 27 Feb 2025</p>
@@ -530,6 +593,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/--77---97---104---109---111---117---100---32---72---97---109---101---100-22ma7m0ud10-gmail-com-473264db-f78f-4d74-84a8-cb7fc87c6252.pdf" target="_blank" rel="noopener" aria-label="Open CyberOps Associate certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-02.jpg" loading="lazy" decoding="async" alt="Preview of CyberOps Associate certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">CyberOps Associate</h3>
             <p class="cert-provider">Cisco Networking Academy</p>
@@ -539,6 +603,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed%20El-Sayed%20El-Gharably.pdf" target="_blank" rel="noopener" aria-label="Open Cyber Ops Associate Training certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-15.jpg" loading="lazy" decoding="async" alt="Preview of Cyber Ops Associate Training certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">Cyber Ops Associate Training</h3>
             <p class="cert-provider">NTI &mdash; National Telecommunication Institute &middot; 120 hrs &middot; 2024</p>
@@ -548,6 +613,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed%20Elsayed%20Elgharably.pdf" target="_blank" rel="noopener" aria-label="Open Fortinet Cybersecurity Training certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-14.jpg" loading="lazy" decoding="async" alt="Preview of Fortinet Cybersecurity Training certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">Fortinet Cybersecurity Training</h3>
             <p class="cert-provider">Fortinet &middot; Technical Soft Skills &middot; 90 hrs</p>
@@ -557,6 +623,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed_ODC.pdf" target="_blank" rel="noopener" aria-label="Open Cyber Security Course certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-16.jpg" loading="lazy" decoding="async" alt="Preview of Cyber Security Course certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">Cyber Security Course</h3>
             <p class="cert-provider">Orange Digital Center &middot; 120H &middot; Grade 100%</p>
@@ -566,6 +633,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed_efe.pdf" target="_blank" rel="noopener" aria-label="Open EFE Certificate certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-10.jpg" loading="lazy" decoding="async" alt="Preview of EFE Certificate certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">EFE Certificate</h3>
             <p class="cert-provider">EFE</p>
@@ -575,6 +643,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed%20Elsayed.pdf" target="_blank" rel="noopener" aria-label="Open Certificate &mdash; Mahmoud Hamed Elsayed certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-11.jpg" loading="lazy" decoding="async" alt="Preview of Certificate &mdash; Mahmoud Hamed Elsayed certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">Certificate &mdash; Mahmoud Hamed Elsayed</h3>
             <p class="cert-provider">General</p>
@@ -584,6 +653,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed%20Elsayed(1).pdf" target="_blank" rel="noopener" aria-label="Open Certificate &mdash; Mahmoud Hamed Elsayed (1) certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-12.jpg" loading="lazy" decoding="async" alt="Preview of Certificate &mdash; Mahmoud Hamed Elsayed (1) certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">Certificate &mdash; Mahmoud Hamed Elsayed (1)</h3>
             <p class="cert-provider">General</p>
@@ -593,6 +663,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Mahmoud%20Hamed%20Elsayed_DEPI_Leadership.pdf" target="_blank" rel="noopener" aria-label="Open DEPI Leadership Certificate certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-13.jpg" loading="lazy" decoding="async" alt="Preview of DEPI Leadership Certificate certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">DEPI Leadership Certificate</h3>
             <p class="cert-provider">Digital Egypt Pioneers Initiative</p>
@@ -602,6 +673,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Certificate%20Business%20English%20DEPI%20R3%20MAHMOUD%20HAMED%20ELSAYED%20-%202026-04-06T00_56_29.5818592Z.pdf" target="_blank" rel="noopener" aria-label="Open Business English &mdash; DEPI R3 certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-03.jpg" loading="lazy" decoding="async" alt="Preview of Business English &mdash; DEPI R3 certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">Business English &mdash; DEPI R3</h3>
             <p class="cert-provider">Digital Egypt Pioneers Initiative</p>
@@ -611,6 +683,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/Coursera%20incident%20response%20%26Dfir.pdf" target="_blank" rel="noopener" aria-label="Open Incident Response &amp; DFIR certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/cert-preview-04.jpg" loading="lazy" decoding="async" alt="Preview of Incident Response &amp; DFIR certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
             <h3 class="cert-title">Incident Response &amp; DFIR</h3>
             <p class="cert-provider">Coursera</p>
@@ -620,6 +693,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/IEEE%20CERTIFICATE%2050.png" target="_blank" rel="noopener" aria-label="Open IEEE Certificate 50 certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/IEEE%20CERTIFICATE%2050.png" loading="lazy" decoding="async" alt="Preview of IEEE Certificate 50 certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-image" aria-hidden="true"></i></div>
             <h3 class="cert-title">IEEE Certificate 50</h3>
             <p class="cert-provider">IEEE Menoufia Student Branch</p>
@@ -629,6 +703,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/fortinet-nse-4-certified-in-fortios.png" target="_blank" rel="noopener" aria-label="Open Fortinet NSE 4 Certified in FortiOS certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/fortinet-nse-4-certified-in-fortios.png" loading="lazy" decoding="async" alt="Preview of Fortinet NSE 4 Certified in FortiOS certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-image" aria-hidden="true"></i></div>
             <h3 class="cert-title">Fortinet NSE 4 Certified in FortiOS</h3>
             <p class="cert-provider">Fortinet</p>
@@ -638,6 +713,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/fortinet-fortios-7-6-administrator.png" target="_blank" rel="noopener" aria-label="Open FortiOS 7.6 Administrator certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/fortinet-fortios-7-6-administrator.png" loading="lazy" decoding="async" alt="Preview of FortiOS 7.6 Administrator certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-image" aria-hidden="true"></i></div>
             <h3 class="cert-title">FortiOS 7.6 Administrator</h3>
             <p class="cert-provider">Fortinet</p>
@@ -647,6 +723,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/photo_2026-12-08_17-39-11.jpg" target="_blank" rel="noopener" aria-label="Open Fortinet NSE 4 Certified in FortiOS &mdash; Certificate certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/photo_2026-12-08_17-39-11.jpg" loading="lazy" decoding="async" alt="Preview of Fortinet NSE 4 Certified in FortiOS &mdash; Certificate certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-image" aria-hidden="true"></i></div>
             <h3 class="cert-title">Fortinet NSE 4 Certified in FortiOS &mdash; Certificate</h3>
             <p class="cert-provider">Fortinet</p>
@@ -656,6 +733,7 @@
             </div>
           </article>
           <article class="cert-card">
+            <a class="cert-preview" href="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/certificate.jpg" target="_blank" rel="noopener" aria-label="Open Cyber Talents Certificate certificate in a new tab"><img src="https://mahmoud-hamed-sec.github.io/cybersecurity-portfolio/certificate.jpg" loading="lazy" decoding="async" alt="Preview of Cyber Talents Certificate certificate" /></a>
             <div class="cert-icon"><i class="fa-solid fa-image" aria-hidden="true"></i></div>
             <h3 class="cert-title">Cyber Talents Certificate</h3>
             <p class="cert-provider">Cyber Talents</p>
@@ -697,7 +775,6 @@
         </div>
       </div>
     </section>
-
     <!-- Projects -->
     <section id="projects" aria-labelledby="projects-title">
       <div class="container">
