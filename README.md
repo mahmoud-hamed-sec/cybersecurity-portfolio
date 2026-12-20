@@ -11,14 +11,18 @@ Professional Cybersecurity Portfolio — SOC Analyst & Incident Response
 
 **CyberDefenders:** https://cyberdefenders.org/p/Mahmoud_Hamed
 
-## Features
+## Tech
+- [Astro](https://astro.build) static site (near-zero JS) deployed to GitHub Pages via GitHub Actions
+- Build-time image optimization (`scripts/optimize-images.mjs` + sharp): responsive WebP, lazy loading
+- Certificate filtering/search + lightbox, scroll reveal, sticky nav with scroll-spy
+- Contact form via Formspree
 
-- Professional, accessible UI
-- Responsive design
-- Dark mode support
-- SOC/DFIR project showcase
-- Certification gallery with direct download links
-- GitHub repository links
-- Contact form
+## Develop
+```bash
+npm install
+npm run dev     # optimizes images, then starts Astro dev server
+npm run build   # outputs dist/
+```
 
-<!-- Force rebuild: 2026-12-19T15:29:33.547Z -->
+Original certificate images/PDFs live in the repo root; the build generates
+optimized copies under `public/images` and `public/files` (gitignored).

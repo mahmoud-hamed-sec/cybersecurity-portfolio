@@ -1,0 +1,16 @@
+{
+  "name": "cybersecurity-portfolio",
+  "version": "2.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "optimize": "node scripts/optimize-images.mjs",
+    "dev": "npm run optimize && astro dev",
+    "build": "npm run optimize && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.16.0",
+    "sharp": "^0.34.0"
+  }
+}
