@@ -119,3 +119,17 @@ textarea.form-input{resize:vertical}
 @media(max-width:1000px){.cert-grid,.grid-3,.skills-grid{grid-template-columns:repeat(2,1fr)}.nav{display:none}.mobile-menu-btn{display:block;margin-inline-start:auto}.header-cta{display:none}}
 @media(max-width:760px){section{padding:52px 0}.hero{padding:52px 0}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.cert-grid,.grid-3,.skills-grid{grid-template-columns:1fr}.about-highlights{grid-template-columns:1fr}.cert-search{margin-inline-start:0;width:100%}.cert-search input{width:100%}.experience-media img{width:46%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+
+/* Experience cards: single consistent card per role */
+.timeline{gap:20px}
+.timeline-item{margin-inline-start:42px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px 22px}
+.timeline-marker{left:-42px;top:24px}
+.timeline-item>*:not(.timeline-marker){background:transparent;border:0;padding-inline:0}
+.timeline-date{display:block;padding-top:0;margin-bottom:6px}
+.timeline-role{padding-top:0;margin:0 0 2px}
+.timeline-org{padding-bottom:0;margin:0 0 10px}
+.timeline-bullets{padding:0 0 0 18px;margin:0;border:0!important;border-radius:0}
+.experience-media{padding:14px 0 0;border:0!important;border-radius:0;align-items:flex-start}
+.experience-media a{display:block;line-height:0}
+.experience-media img{width:250px;max-width:100%;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:760px){.timeline-item{margin-inline-start:34px;padding:16px 18px 18px}.timeline-marker{left:-34px}.experience-media img{width:100%}}
